@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Users/tiki/Documents/Projects/Software/word-bouquet/index.html:*)",
+      "Bash(open:*)",
+      "Bash(python3:*)",
+      "Bash(sips:*)",
+      "Bash(curl:*)",
+      "Bash(gh auth:*)",
+      "Bash(git:*)"
+    ]
+  }
+}
