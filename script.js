@@ -9,7 +9,8 @@ var FLOWER_IMAGES = [
   "assets/img/flower8.png"
 ];
 
-var LIAM_IMG = "assets/img/liam.jpg";
+// Asset paths and messages come from config.js
+var LIAM_IMG = CONFIG.confettiImage;
 
 var ALL_NOTES = [];
 var NUM_FLOWERS = 0;
@@ -158,12 +159,13 @@ function renderFlowers() {
 /* -- CURSOR -- */
 var cursor = document.getElementById("cursor");
 var cursorImg = document.getElementById("cursor-img");
+cursorImg.src = CONFIG.cursorBase;
 document.addEventListener("mousemove", function(e){
   cursor.style.left = e.clientX+"px";
   cursor.style.top  = e.clientY+"px";
 });
-document.addEventListener("mousedown", function(){ cursorImg.src = "assets/img/cursorclick.png"; });
-document.addEventListener("mouseup",   function(){ cursorImg.src = "assets/img/cursorbase.png"; });
+document.addEventListener("mousedown", function(){ cursorImg.src = CONFIG.cursorClick; });
+document.addEventListener("mouseup",   function(){ cursorImg.src = CONFIG.cursorBase; });
 
 /* -- LETTER -- */
 document.getElementById("letter-overlay").addEventListener("click", function(){
@@ -213,7 +215,7 @@ function updateProgress() {
   if (read === 0) {
     el.textContent = "";
   } else if (read === NUM_FLOWERS) {
-    el.textContent = "All flowers opened! Happy Birthday Liam!";
+    el.textContent = CONFIG.completionMessage;
   } else {
     el.textContent = read + " / " + NUM_FLOWERS + " flowers opened";
   }
@@ -290,7 +292,7 @@ function parseCSV(text) {
 }
 
 function loadCSVAndInit() {
-  fetch('assets/txt/notes.csv')
+  fetch(CONFIG.notesCSV)
     .then(function(r) { return r.text(); })
     .then(function(text) {
       var rows = parseCSV(text);
@@ -308,6 +310,8 @@ function loadCSVAndInit() {
 }
 
 /* -- INIT -- */
+document.title = "Word Bouquet for " + CONFIG.recipientName;
+document.getElementById("letter-img").src = CONFIG.letterImage;
 loadCSVAndInit();
 window.addEventListener("resize", function() {
   if (ALL_NOTES.length > 0) initFlowers();
